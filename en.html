@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дарка — Портфоліо</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <style>
+    /* Підключення вашого шрифту Рутенія (якщо завантажите файл шрифту в репозиторій) */
+    @font-face {
+      font-family: 'RutaniaCustom';
+      src: url('OLEDARKO.otf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #FDF6b7; /* Теплий кремовий фон як на макеті */
+      color: #392626;
+      font-family: 'Bookman Old Style', sans-serif;
+      line-height: 1.55;
+    }
+
+    /* 1. БАНЕР НА ВСЮ ШИРИНУ З ОБМЕЖЕННЯМ */
+    .banner-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 2048px; /* Після 4096px з'являться акуратні поля з боків */
+      margin: 0 auto;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .desktop-banner { display: block; }
+    .mobile-banner { display: none; }
+
+    /* 2. КНОПКА ПЕРЕМИКАННЯ МОВИ */
+    .lang-btn {
+      position: absolute;
+      top: 6%;
+      right: 3%;
+      padding: 6px 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
+      background: #FDF6B7;
+      color: #392626;
+      font-family: 'Bookman Old Style', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      backdrop-filter: blur(3px);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.03);
+    }
+
+    /* ОСНОВНИЙ КОНТЕЙНЕР СТОРІНКИ */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 50px 20px 30px;
+    }
+
+    /* 3. БЛОК З АВАТАРОМ ТА ПРИВІТАННЯМ */
+    .about-section {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      margin-bottom: 50px;
+    }
+
+    .avatar {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background-color: #FDF6B7;
+    }
+
+    .about-text h1 {
+      font-family: 'RutaniaCustom', sans-serif;
+      font-size: 26px;
+      line-height: 1.3;
+      color: #697A21;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .about-text p {
+      font-size: 14.5px;
+      color: #392626;
+    }
+
+    /* 4. КНОПКИ СОЦМЕРЕЖ */
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      max-width: 440px;
+      margin: 0 auto 60px;
+    }
+
+    .social-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 18px 24px;
+      background-color: rgba(233, 188, 183, 0.25);
+      border: 1px solid #E5D492;
+      border-radius: 16px;
+      color: #392626;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .social-btn:hover {
+      background-color: #EFE09E;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(130, 115, 50, 0.12);
+    }
+
+    .leaf-icon {
+      position: absolute;
+      left: 20px;
+      width: 28px;
+      height: 28px;
+      stroke: rgba(233, 188, 183, 0.25);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    /* 5. НИЖНІЙ ТЕКСТОВИЙ БЛОК (ФУТЕР) */
+    footer {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+      font-family: 'Bookman Old Style', sans-serif;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #392626;
+      padding-bottom: 20px;
+    }
+
+    /* АДАПТАЦІЯ ПІД ТЕЛЕФОНИ */
+    @media screen and (max-width: 768px) {
+      /* Якщо зробите окремий мобільний банер, розкоментуйте два рядки нижче:
+      .desktop-banner { display: none; }
+      .mobile-banner { display: block; }
+      */
+
+      .lang-btn {
+        padding: 4px 12px;
+        font-size: 12px;
+        top: 5%;
+        right: 4%;
+      }
+
+      .about-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 24px;
+      }
+
+      .avatar {
+        width: 170px;
+        height: 170px;
+      }
+
+      .about-text h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1 & 2. БАНЕР ТА КНОПКА МОВИ -->
+  <header class="banner-wrapper">
+    <img src="Header_1_Eng.png" class="banner-img desktop-banner" alt="Портфоліо Дарки">
+    <img src="Header_mobile.png" class="banner-img mobile-banner" alt="Портфоліо Дарки">
+    
+    <!-- Кнопка веде на англійську сторінку en.html -->
+    <a href="index.html" class="lang-btn">Ukr</a>
+  </header>
+
+  <main class="container">
+    <!-- 3. ФОТО ТА ТЕКСТ -->
+    <section class="about-section">
+      <img src="avatarka_round.png" alt="Дарка" class="avatar">
+      <div class="about-text">
+        <h1>HEY EVERYONE, LET’S GET TO KNOW EACH OTHER!</h1>
+        <p>
+          I’m Darka, and I’ve been in the creative field since 2011—I adore everything related to it, from traditional art to digital. I’ve loved cartoons since childhood, and since 2022, I’ve been studying animation. To me, creating is essentially real-world magic, especially when it comes to animation, where you breathe life into stories and make characters that don’t physically exist move! I’d be truly happy if my art resonates with you. If you’d like, you can support me on my Ko-fi page or commission me for a project. I’d love to collaborate—see you around!
+	</p>
+      </div>
+    </section>
+
+    <!-- 4. ШІСТЬ КНОПОК СОЦМЕРЕЖ -->
+    <nav class="links-list">
+      <a href="https://www.instagram.com/_ol.dar_" target="_blank" class="social-btn">
+        <img src="leave.png" alt="Telegram" class="leaf-icon">
+        Instagram
+      </a>
+
+      <a href="https://www.fiverr.com/s/2pWQ0WL" target="_blank" class="social-btn">
+        <img src="leave.png" alt="Telegram" class="leaf-icon">
+        Fiverr
+      </a>
+
+      <a href="www.linkedin.com/in/daryna-oleksiienko-4b4826430" target="_blank" class="social-btn">
+        <img src="leave.png" alt="Telegram" class="leaf-icon">
+        LinkedIn
+      </a>
+
+      <a href="https://www.artstation.com/ol_darka" target="_blank" class="social-btn">
+        <img src="leave.png" alt="Telegram" class="leaf-icon">
+        ArtStation
+      </a>
+
+      <a href="https://ko-fi.com/ol_darka" target="_blank" class="social-btn">
+        <img src="leave.png" alt="Telegram" class="leaf-icon">
+        Ko-Fi
+      </a>
+
+      <a href="https://t.me/Oledarko" target="_blank" class="social-btn">
+        <img src="leave.png" alt="Telegram" class="leaf-icon">
+        Telegram
+      </a>
+    </nav>
+
+    <!-- 5. НИЖНІЙ ТЕКСТ -->
+    <footer>
+     The primary font is based on Rutania_Nezaleshna (2021) by Vasyl Chebanyk, freely available on the "Rutenia. Graphics of the Ukrainian Language" website under the Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) license.
+    </footer>
+  </main>
+
+</body>
+</html>
